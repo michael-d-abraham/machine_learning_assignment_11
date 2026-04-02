@@ -1,0 +1,47 @@
+Assignment 11 – Part A Results
+========================================
+
+Validation metrics (all models)
+----------------------------------------
+Logistic Regression
+  accuracy: 0.684375
+  precision: 0.616000
+  recall: 0.333333
+  f1: 0.432584
+  roc_auc: 0.651388
+  avg_precision: 0.570411
+
+MLP base [32,16]
+  accuracy: 0.679688
+  precision: 0.581250
+  recall: 0.402597
+  f1: 0.475703
+  roc_auc: 0.663227
+  avg_precision: 0.558277
+
+MLP variation [64,32]
+  accuracy: 0.684375
+  precision: 0.585799
+  recall: 0.428571
+  f1: 0.495000
+  roc_auc: 0.675071
+  avg_precision: 0.554017
+
+Selected by validation ROC-AUC: mlp_variation_[64,32]
+
+Final test metrics (selected model only)
+----------------------------------------
+  accuracy: 0.648438
+  precision: 0.518519
+  recall: 0.363636
+  f1: 0.427481
+  roc_auc: 0.636755
+  avg_precision: 0.543403
+
+Reflection
+----------------------------------------
+The linear baseline (logistic regression) captures main effects on scaled tabular inputs but cannot represent nonlinear interactions; a small ReLU MLP can fit more complex boundaries.
+Increasing hidden sizes from [32,16] to [64,32] raises model capacity; validation ROC-AUC and the loss curves show whether that extra capacity generalizes or begins to overfit (train loss falling faster than validation loss).
+Median/mode imputation and scaling fit only on training data prevent leakage; stratification keeps class proportions stable across splits.
+
+Artifacts: /Users/michael/Desktop/MachineLearning/assignment-11/assignment11_part_a_outputs
